@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Mail } from "lucide-react";
 import TrackedLink from "@/components/TrackedLink";
 import { caseStudies, getCaseStudy } from "@/data/case-studies";
-import { EMAIL } from "@/data/links";
+import ContactButton from "@/components/ContactButton";
 import { eventSlug } from "@/lib/analytics";
 
 export const dynamicParams = false;
@@ -228,15 +228,12 @@ export default async function CaseStudyPage(props: PageProps<"/proyectos/[slug]"
               Ver el código
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </TrackedLink>
-            <TrackedLink
-              href={`mailto:${EMAIL}`}
-              event="click_email"
-              eventProps={{ from: `caso_${eventSlug(study.slug)}` }}
+            <ContactButton channel="email" from={`caso_${eventSlug(study.slug)}`}
               className="inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-full border border-line-strong hover:border-lilac transition-colors"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               Escríbeme
-            </TrackedLink>
+            </ContactButton>
           </div>
         </div>
       </div>

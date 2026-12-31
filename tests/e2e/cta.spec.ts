@@ -1,5 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+test("contact details stay out of the initial page", async ({ page }) => {
+  const response = await page.goto("/");
+  expect(await response!.text()).not.toMatch(/mailto:|wa\.me\/|@hotmail\.com/i);
+  await expect(page.getByRole("button", { name: /Enviar correo/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Iniciar chat/ })).toBeVisible();
+});
+
+test("tablet layout and keyboard navigation of skills", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1024);
+  const group = page.locator("#habilidades details").last();
+  await group.locator("summary").press("Enter");
+  await expect(group.locator("ul")).toBeVisible();
+});
+
 // The whole redesign exists to get a tech lead to the code. These checks fail
 // if the hero's "Ver el código" call to action stops being visible without
 // scrolling, stops pointing at a GitHub repo, or the page scrolls sideways.

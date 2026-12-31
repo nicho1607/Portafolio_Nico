@@ -8,9 +8,10 @@ import { GithubIcon } from "@/components/icons";
 import { GITHUB_PROFILE } from "@/data/links";
 
 const navLinks = [
+  { label: "Inicio", href: "/#inicio" },
   { label: "Proyectos", href: "/#proyectos" },
+  { label: "Habilidades", href: "/#habilidades" },
   { label: "Sobre mí", href: "/#sobre-mi" },
-  { label: "Experiencia", href: "/#experiencia" },
   { label: "Contacto", href: "/#contacto" },
 ];
 
@@ -39,12 +40,12 @@ export default function Navbar() {
             Nicolás Castañeda
           </Link>
 
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-7 uppercase tracking-wide">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-fg-soft hover:text-fg transition-colors"
+                className="text-xs font-semibold text-fg-soft hover:text-fg transition-colors"
               >
                 {link.label}
               </a>
@@ -61,7 +62,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 -mr-2 text-fg"
+            className="lg:hidden p-3 -mr-2 text-fg"
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isOpen}
           >
@@ -71,7 +72,7 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden border-t border-line px-5 pb-5 pt-2">
+        <div className="lg:hidden border-t border-line px-5 pb-5 pt-2">
           {navLinks.map((link) => (
             <a
               key={link.href}

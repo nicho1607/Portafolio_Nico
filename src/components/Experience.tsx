@@ -34,7 +34,7 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   return (
-    <section id="experiencia" className="py-20 sm:py-28 border-t border-line">
+    <section id="experiencia" className="pt-16">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[14rem_1fr] gap-8 lg:gap-16">
         <h2 className="text-3xl font-bold tracking-tight">Experiencia</h2>
 

@@ -80,3 +80,7 @@ Los eventos están en la tabla de la sección en inglés. Vercel Analytics funci
 ### Calidad (CI)
 
 Cada push corre typecheck, lint, build, E2E con Playwright (el CTA a GitHub visible sin scroll en 1366×768 y 390×844), axe-core (0 violaciones WCAG 2.1 AA) y Lighthouse CI en móvil: Rendimiento ≥ 95, Accesibilidad 100, LCP < 2,0 s, CLS < 0,05. Lighthouse mide con throttling real del navegador (`devtools`): la estimación simulada daba para la misma página entre 1,7 y 2,8 s de una corrida a otra. El reporte queda como artifact de cada corrida.
+
+## Contacto privado
+
+Configura CONTACT_EMAIL y CONTACT_PHONE (con indicativo internacional, solo dígitos) en .env.local y en el entorno del servidor de producción. No uses el prefijo NEXT_PUBLIC_. Solo se entrega el destino solicitado al activar un botón. Esto reduce la recolección automática básica, sin impedir solicitudes automatizadas.

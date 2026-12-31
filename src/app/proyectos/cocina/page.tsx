@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Mail } from "lucide-react";
 import TrackedLink from "@/components/TrackedLink";
-import { EMAIL, FEATURED_REPO } from "@/data/links";
+import ContactButton from "@/components/ContactButton";
+import { FEATURED_REPO } from "@/data/links";
 
 export const metadata: Metadata = {
   title: "Controles de cocina sin papel (prototipo) | Nicolás Castañeda",
@@ -195,15 +196,12 @@ export default function ProyectoCocinaPage() {
               Ver Mesa Viva
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </TrackedLink>
-            <TrackedLink
-              href={`mailto:${EMAIL}`}
-              event="click_email"
-              eventProps={{ from: "caso_cocina" }}
+            <ContactButton channel="email" from={"caso_cocina"}
               className="inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-full border border-line-strong hover:border-lilac transition-colors"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               Escríbeme
-            </TrackedLink>
+            </ContactButton>
           </div>
         </div>
       </div>

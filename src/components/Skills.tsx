@@ -57,17 +57,10 @@ const groups: SkillGroup[] = [
   },
 ];
 
-// Brand colors too dark to read on the night background fall back to the text color.
-function iconColor(hex: string) {
-  const n = parseInt(hex, 16);
-  const luminance = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-  return luminance < 0.35 ? "var(--color-fg)" : `#${hex}`;
-}
-
 function SkillIcon({ icon }: { icon: Skill["icon"] }) {
   if ("path" in icon) {
     return (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill={iconColor(icon.hex)} aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
         <path d={icon.path} />
       </svg>
     );
@@ -78,29 +71,29 @@ function SkillIcon({ icon }: { icon: Skill["icon"] }) {
 
 export default function Skills() {
   return (
-    <section id="habilidades" className="py-20 sm:py-28 border-t border-line">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[14rem_1fr] gap-8 lg:gap-16">
-        <h2 className="text-3xl font-bold tracking-tight">Tecnologías</h2>
+    <section id="habilidades" className="py-20 sm:py-28 scene">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <h2 className="text-3xl font-bold tracking-tight"><span className="eyebrow">Herramientas</span>Mis <strong>habilidades</strong></h2>
 
-        <div className="grid md:grid-cols-2 gap-x-14 gap-y-12">
-          {groups.map((group) => (
-            <div key={group.title}>
-              <h3 className="font-bold text-lg">{group.title}</h3>
-              <p className="mt-1 pb-3 border-b-2 border-line-strong text-sm text-fg-soft">
-                {group.note}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-12">
+          {groups.map((group, index) => (
+            <details key={group.title} open={index === 0} className="border-b border-line py-6">
+              <summary className="flex cursor-pointer items-center justify-between gap-4">
+                <span className="text-xl">{group.title}<span className="block mt-1 text-sm text-fg-soft">{group.note}</span></span>
+                <span aria-hidden="true" className="text-xs text-fg-soft">[ 0{index + 1} ]</span>
+              </summary>
+              <ul className="mt-5 grid sm:grid-cols-2 gap-x-12">
                 {group.skills.map((skill) => (
                   <li
                     key={skill.name}
-                    className="flex items-center gap-2 rounded-lg bg-plum border border-line px-3 py-2 text-sm font-medium"
+                    className="flex items-center gap-2 border-b border-line-strong py-3 text-sm font-medium"
                   >
                     <SkillIcon icon={skill.icon} />
                     {skill.name}
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           ))}
         </div>
       </div>
